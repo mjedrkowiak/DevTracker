@@ -28,4 +28,7 @@ replay_pid*
 CLAUDE.md
 
 # InteliJ
-./idea
+.idea/
+target/
+*.iml
+.DS_Store
