@@ -32,3 +32,6 @@ CLAUDE.md
 target/
 *.iml
 .DS_Store
+
+# My stuff
+lessons/
