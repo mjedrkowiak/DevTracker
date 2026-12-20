@@ -1,0 +1,19 @@
+{
+  "data": {
+    "viewer": {
+      "contributionsCollection": {
+        "issueContributions": {
+          "nodes": [
+            {"occurredAt":  "2026-10-05T14:20:00Z"},
+            {"occurredAt":  "2026-09-17T23:30:00Z"},
+            {"occurredAt":  "2026-07-01T08:00:00Z"}
+          ],
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "lastPage"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "data": {
+    "viewer": {
+      "contributionsCollection": {
+        "commitContributionsByRepository": [
+          {
+            "contributions": {
+              "nodes": [
+                { "occurredAt": "2026-12-13T08:00:00Z", "commitCount": 4 },
+                { "occurredAt": "2026-11-02T19:45:00Z", "commitCount": 2 }
+              ]
+            }
+          },
+          {
+            "contributions": {
+              "nodes": [
+                { "occurredAt": "2026-12-13T21:10:00Z", "commitCount": 1 }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

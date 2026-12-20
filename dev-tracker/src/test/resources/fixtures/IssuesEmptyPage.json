@@ -1,0 +1,12 @@
+{
+  "data": {
+    "viewer": {
+      "contributionsCollection": {
+        "issueContributions": {
+          "nodes": [],
+          "pageInfo": { "hasNextPage": false, "endCursor": null }
+        }
+      }
+    }
+  }
+}

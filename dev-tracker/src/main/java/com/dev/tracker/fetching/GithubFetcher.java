@@ -55,7 +55,7 @@ public class GithubFetcher implements Fetcher {
 
         return contributions;
     }
-    private List<Contribution> fetchCommits(LocalDateTime from, LocalDateTime to) throws IOException, InterruptedException {
+    List<Contribution> fetchCommits(LocalDateTime from, LocalDateTime to) throws IOException, InterruptedException {
         List<Contribution> contributions = new ArrayList<>();
         String queryFile = COMMITS_QUERY_FILE;
         String repositoriesPath = "/data/viewer/contributionsCollection/commitContributionsByRepository";
@@ -83,7 +83,7 @@ public class GithubFetcher implements Fetcher {
 
         return contributions;
     }
-    private List<Contribution> fetchContributions(LocalDateTime from, LocalDateTime to, Category category) throws IOException, InterruptedException {
+    List<Contribution> fetchContributions(LocalDateTime from, LocalDateTime to, Category category) throws IOException, InterruptedException {
 
         List<Contribution> contributions = new ArrayList<>();
         String queryFile = getQueryFileFromCategory(category);
@@ -116,7 +116,7 @@ public class GithubFetcher implements Fetcher {
         return contributions;
     }
 
-    private String getContributionsPointerFromCategory(Category category) {
+    String getContributionsPointerFromCategory(Category category) {
         String contributionsPointer = "/data/viewer/contributionsCollection/";
 
         String leaf = switch(category) {
@@ -130,7 +130,7 @@ public class GithubFetcher implements Fetcher {
         return contributionsPointer + leaf;
     }
 
-    private String getQueryFileFromCategory(Category category) {
+    String getQueryFileFromCategory(Category category) {
         return switch(category) {
             case ISSUES ->  ISSUES_QUERY_FILE;
             case PULL_REQUESTS ->  PR_QUERY_FILE;
@@ -139,7 +139,7 @@ public class GithubFetcher implements Fetcher {
         };
     }
 
-    private JsonNode sendQuery(String queryFile, LocalDateTime from, LocalDateTime to, String cursor) throws IOException, InterruptedException {
+    JsonNode sendQuery(String queryFile, LocalDateTime from, LocalDateTime to, String cursor) throws IOException, InterruptedException {
         HttpRequest httpRequest = getHttpRequestFromQueryFile(queryFile, from, to, cursor);
         HttpResponse<String> response = client.send(httpRequest, HttpResponse.BodyHandlers.ofString());
 
@@ -156,7 +156,7 @@ public class GithubFetcher implements Fetcher {
         return tree;
     }
 
-    private HttpRequest getHttpRequestFromQueryFile(String queryFile, LocalDateTime from, LocalDateTime to, String cursor) {
+    HttpRequest getHttpRequestFromQueryFile(String queryFile, LocalDateTime from, LocalDateTime to, String cursor) {
 
         try(InputStream in = GithubFetcher.class.getResourceAsStream(queryFile)) {
 
