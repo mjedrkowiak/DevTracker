@@ -1,0 +1,10 @@
+query($cursor: String, $from: DateTime!, $to: DateTime!) {
+    viewer {
+        contributionsCollection(from: $from, to: $to) {
+            issueContributions(after: $cursor, first: 100) {
+                nodes { occurredAt }
+                pageInfo { hasNextPage endCursor }
+            }
+        }
+    }
+}

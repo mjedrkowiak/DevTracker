@@ -1,0 +1,14 @@
+{
+  "errors": [
+    {
+      "path": ["query", "viewer", "contributionsCollection", "issueContributions", "nodes", "occuredAt"],
+      "extensions": {
+        "code": "undefinedField",
+        "typeName": "CreatedIssueContribution",
+        "fieldName": "occuredAt"
+      },
+      "locations": [{ "line": 5, "column": 25 }],
+      "message": "Field 'occuredAt' doesn't exist on type 'CreatedIssueContribution'"
+    }
+  ]
+}

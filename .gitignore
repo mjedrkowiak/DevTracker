@@ -35,3 +35,4 @@ target/
 
 # My stuff
 lessons/
+dev-tracker/src/main/resources/schema.docs.graphql

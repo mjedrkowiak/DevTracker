@@ -1,0 +1,11 @@
+query($from: DateTime!, $to: DateTime!) {
+    viewer {
+        contributionsCollection(from: $from, to: $to) {
+            commitContributionsByRepository(maxRepositories: 100) {
+                contributions(first: 100) {
+                    nodes { occurredAt commitCount }
+                }
+            }
+        }
+    }
+}

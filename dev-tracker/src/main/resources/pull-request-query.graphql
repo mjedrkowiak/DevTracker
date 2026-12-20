@@ -1,0 +1,10 @@
+query($cursor: String) {
+    viewer {
+        contributionsCollection {
+            pullRequestContributions(after: $cursor, first: 100) {
+                nodes { occurredAt }
+                pageInfo { hasNextPage endCursor }
+            }
+        }
+    }
+}
