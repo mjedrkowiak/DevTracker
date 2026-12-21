@@ -1,10 +1,42 @@
 package com.dev.tracker;
 
-/**
- * Hello world!
- */
+import com.dev.tracker.config.TokenResolver;
+import com.dev.tracker.domain.Contribution;
+import com.dev.tracker.fetching.GithubFetcher;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
 public class Main {
-    public static void main(String[] args) {
-        System.out.println("Hello World!");
+    private static final String GITHUB_ENDPOINT = "https://api.github.com/graphql";
+
+    public static void main(String[] args) throws Exception {
+        String token = new TokenResolver().resolve()
+                .orElseThrow(() -> new IllegalStateException("No GitHub token: set GITHUB_PAT or run `gh auth login`"));
+
+        // [from, today] with both ends included is exactly one year of days.
+        // minusYears before plusDays, so a leap day can't stretch the range past GitHub's 1-year limit.
+        LocalDate today = LocalDate.now();
+        LocalDate from = today.minusYears(1).plusDays(1);
+
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            GithubFetcher fetcher = new GithubFetcher(token, URI.create(GITHUB_ENDPOINT), client);
+            List<Contribution> contributions = fetcher.fetch(from, today);
+
+            // One day can have several rows (one per repo), so sum them. TreeMap keeps the dates sorted.
+            Map<LocalDate, Long> contributionsPerDay = contributions.stream()
+                    .collect(Collectors.groupingBy(Contribution::date, TreeMap::new,
+                            Collectors.summingLong(Contribution::count)));
+
+            contributionsPerDay.forEach((date, count) -> System.out.println(date + "  " + count));
+            long total = contributionsPerDay.values().stream().mapToLong(Long::longValue).sum();
+            System.out.println("Contributions" + from + " → " + today + ": " + total
+                    + " on " + contributionsPerDay.size() + " days");
+        }
     }
 }

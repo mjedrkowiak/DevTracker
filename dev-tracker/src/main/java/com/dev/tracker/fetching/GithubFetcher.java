@@ -45,13 +45,16 @@ public class GithubFetcher implements Fetcher {
     }
 
     @Override
-    public List<Contribution> fetch(LocalDateTime from, LocalDateTime to) throws InterruptedException, IOException {
+    public List<Contribution> fetch(LocalDate from, LocalDate to) throws InterruptedException, IOException {
         List<Contribution> contributions = new ArrayList<>();
 
-        contributions.addAll(fetchContributions(from, to, Category.ISSUES));
-        contributions.addAll(fetchContributions(from, to, Category.PULL_REQUESTS));
-        contributions.addAll(fetchContributions(from, to, Category.REVIEWS));
-        contributions.addAll(fetchCommits(from, to));
+        LocalDateTime fromWithTime = from.atStartOfDay();
+        LocalDateTime toWithTime = to.atStartOfDay().plusDays(1).minusSeconds(1);
+
+        contributions.addAll(fetchContributions(fromWithTime, toWithTime, Category.ISSUES));
+        contributions.addAll(fetchContributions(fromWithTime, toWithTime, Category.PULL_REQUESTS));
+        contributions.addAll(fetchContributions(fromWithTime, toWithTime, Category.REVIEWS));
+        contributions.addAll(fetchCommits(fromWithTime, toWithTime));
 
         return contributions;
     }
@@ -123,7 +126,6 @@ public class GithubFetcher implements Fetcher {
             case ISSUES -> "issueContributions";
             case PULL_REQUESTS -> "pullRequestContributions";
             case REVIEWS -> "pullRequestReviewContributions";
-            case COMMITS -> "commitContributionsByRepository";
             default -> throw new IllegalArgumentException("This method should only be invoked for PRs, Reviews and Issues");
         };
 
