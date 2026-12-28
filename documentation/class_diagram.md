@@ -99,7 +99,7 @@ classDiagram
     }
     class GitFetcher {
         - repos List~Path~
-        - authorEmails List~String~
+        - authorEmail String
     }
     class CodeforcesFetcher {
         - handle String
